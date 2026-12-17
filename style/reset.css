@@ -11,7 +11,6 @@ html {
   -webkit-text-size-adjust: none;
   text-size-adjust: none;
 }
-/* 애플에서 글자를 임의로 변경하는 경우 방지? */
 
 /* Remove default margin in favour of better control in authored CSS */
 body,
@@ -38,7 +37,6 @@ body {
   min-height: 100vh;
   line-height: 1.5;
 }
-/* 한글 최소 1.6 이상 */
 
 /* Set shorter line heights on headings and interactive elements */
 h1,
@@ -50,7 +48,6 @@ input,
 label {
   line-height: 1.1;
 }
-/* 한글 최소 1.2 이상 */
 
 /* Balance text wrapping on headings */
 h1,
@@ -70,6 +67,7 @@ a:not([class]) {
 img,
 picture,
 iframe,
+video,
 audio,
 svg {
   max-width: 100%;

@@ -4,10 +4,199 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>[IIDB262] 김민지 202520179</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css"
+    />
     <link rel="stylesheet" href="./style/reset.css" />
     <link rel="stylesheet" href="./style/style.css" />
+    <script src="./script/click.js" defer></script>
+    <script src="./script/sound.js" defer></script>
   </head>
   <body>
-    <h2>포스터 내용입니다.</h2>
+    <!-- ===================== 사운드 버튼 (화면 오른쪽 위에 고정) ===================== -->
+    <button class="sound" type="button">Sound Off</button>
+    <audio class="song" src="./audio/beat.mp3" loop></audio>
+
+    <!-- ===================== 포스터 ===================== -->
+    <div class="section">
+      <div class="poster">
+        <div class="scene s0 selected">
+          <span class="big">R</span>
+          <div class="label">
+            <h2>RAPBEAT</h2>
+            <p class="day">2027 · 3DAYS</p>
+            <strong>04.09 FRI — 04.11 SUN</strong>
+            <p>Oil Tank Culture Park, Seoul</p>
+          </div>
+          <p class="num">00/03</p>
+        </div>
+
+        <div class="scene s1">
+          <span class="big">1</span>
+          <div class="label">
+            <h2>RAPBEAT</h2>
+            <p class="day">DAY1 04.09 FRI</p>
+            <strong>JAY PARK × SIK-K × LIL MOSHPIT</strong>
+            <p>HIGHR MUSIC · DYNAMICDUO · BEWHY · COOGIE</p>
+          </div>
+          <p class="num">01/03</p>
+        </div>
+
+        <div class="scene s2">
+          <span class="big">2</span>
+          <div class="label">
+            <h2>RAPBEAT</h2>
+            <p class="day">DAY2 04.10 SAT</p>
+            <strong>KC · SYSTEM SEOUL · POV</strong>
+            <p>THE NICE MUSIC · B-FREE · JVCKI WAI · EK</p>
+          </div>
+          <p class="num">02/03</p>
+        </div>
+
+        <div class="scene s3">
+          <span class="big">3</span>
+          <div class="label">
+            <h2>RAPBEAT</h2>
+            <p class="day">DAY3 04.11 SUN</p>
+            <strong>ZICO</strong>
+            <p>SIMON DOMINIC · JUST MUSIC · NAFLA · AMBITION MUSIK</p>
+          </div>
+          <p class="num">03/03</p>
+        </div>
+
+        <!-- 격자선 (6칸 × 6칸) -->
+        <div class="lines">
+          <span></span><span></span><span></span><span></span><span></span
+          ><span></span> <span></span><span></span><span></span><span></span
+          ><span></span><span></span> <span></span><span></span><span></span
+          ><span></span><span></span><span></span> <span></span><span></span
+          ><span></span><span></span><span></span><span></span> <span></span
+          ><span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span
+          ><span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== 라인업 ===================== -->
+    <div class="section info">
+      <div class="wrapper flow">
+        <h1>RAPBEAT 2027</h1>
+        <p class="sub">
+          04.09 — 04.11 · Oil Tank Culture Park, Seoul · 1st Lineup
+        </p>
+
+        <div class="days">
+          <div class="day-col">
+            <h3>DAY1 04.09 FRI</h3>
+            <p class="head">JAY PARK × SIK-K × LIL MOSHPIT</p>
+            <ul class="acts" role="list">
+              <li>HIGHR MUSIC <small>PH-1 · LILBOI · WOODIE GOCHILD</small></li>
+              <li>DYNAMICDUO</li>
+              <li>BEWHY</li>
+              <li>COOGIE</li>
+              <li>MIDNIGHT RECORD <small>ASH ISLAND × BE'O</small></li>
+              <li>CAMO</li>
+              <li>BOBBY</li>
+              <li>JOOHONEY</li>
+              <li>ROYAL 44</li>
+              <li>
+                DIRTY PLAY
+                <small>UNEDUCATED KID · POLODARED · FLEEKY BANG · TRAY B</small>
+              </li>
+              <li>LUCI GANG</li>
+              <li>HYOI</li>
+              <li>GEMINI</li>
+              <li>SINCE</li>
+              <li>UNOFFICIALBOYY</li>
+              <li>OSIGGY</li>
+              <li>D.ARK</li>
+            </ul>
+          </div>
+
+          <div class="day-col">
+            <h3>DAY2 04.10 SAT</h3>
+            <p class="head">
+              KC <small>SIK-K · HAON · JMIN · NOWIMYOUNG</small>
+            </p>
+            <ul class="acts" role="list">
+              <li>SYSTEM SEOUL</li>
+              <li>THE COHORT <small>COMING SOON</small></li>
+              <li>POV <small>KID MILLI · OKASHII</small></li>
+              <li>HEEDAE <small>C JAMM · BLACK NUT</small></li>
+              <li>EK</li>
+              <li>JVCKI WAI</li>
+              <li>SHYBOII</li>
+              <li>HYPNOSIS THERAPY</li>
+              <li>
+                THE NICE MUSIC
+                <small>JIMMY PAIGE · POTTY MONKEY · PULL UP 22</small>
+              </li>
+              <li>B-FREE</li>
+              <li>
+                YOUNG INMA GRILLZ
+                <small>KWON KI-BAEK · 100KGOLD · NGM10000</small>
+              </li>
+              <li>SLIM TANTAN LEE</li>
+              <li>ROH YUN HA</li>
+              <li>JEW IAN</li>
+              <li>KIMMY GONE</li>
+            </ul>
+          </div>
+
+          <div class="day-col">
+            <h3>DAY3 04.11 SUN</h3>
+            <p class="head">ZICO</p>
+            <ul class="acts" role="list">
+              <li>SIMON DOMINIC</li>
+              <li>LOOPY</li>
+              <li>NAFLA</li>
+              <li>E SENS <small>with HUKKY SHIBASEKI</small></li>
+              <li>
+                JUST MUSIC
+                <small
+                  >with SWINGS · NOCHANG · YULEUM · SHINJIHANG ·
+                  HYEMINSONG</small
+                >
+              </li>
+              <li>JUSTHIS</li>
+              <li>HAN YO HAN × NO:EL</li>
+              <li>OSUN</li>
+              <li>VERBAL JINT</li>
+              <li>
+                AMBITION MUSIK
+                <small
+                  >ZENE THE ZILLA · NOSUN · TRADE L · UNTELL · MILLIMAX · DON
+                  MALIK · HASH SWAN · KEEM HYO-EUN</small
+                >
+              </li>
+              <li>
+                HW MUSIC <small>BIG 9ULPO · JIN · PANDA GOMM · HAIF</small>
+              </li>
+              <li>YF</li>
+              <li>LOV3RBOI</li>
+              <li>DAEDONGDANGYEOL</li>
+            </ul>
+          </div>
+        </div>
+
+        <button class="more" type="button">
+          <span class="front">··· AND MANY MORE ···</span>
+          <span class="back">2ND LINEUP — COMING SOON</span>
+        </button>
+
+        <p class="note">
+          수업 과제용 비공식 리디자인입니다. 정확한 행사 정보는 주최 측 공지를
+          확인하세요.
+        </p>
+      </div>
+    </div>
   </body>
 </html>
