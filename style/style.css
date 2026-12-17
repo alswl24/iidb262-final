@@ -201,10 +201,10 @@ body {
 
 /* 격자선 */
 .lines {
-  padding: 1.5rem;
   z-index: 2;
   pointer-events: none; /* 선이 클릭을 막지 않게 */
   display: grid;
+  padding: 1.5rem;
 
   & > div {
     grid-area: 1/1;
