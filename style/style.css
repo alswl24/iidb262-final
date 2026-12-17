@@ -144,7 +144,7 @@ body {
    4. 정보 라벨 — 글자가 왼쪽이면 오른쪽에, 오른쪽이면 왼쪽에
    ========================================================= */
 .label {
-  grid-row: 6;
+  grid-row: 5 / span 2;
   align-self: start;
   z-index: 1;
   padding: 1rem 2rem;
