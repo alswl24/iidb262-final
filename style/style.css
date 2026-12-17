@@ -1,6 +1,4 @@
-/* =========================================================
-   0. 기본 설정 + 색·글꼴 변수
-   ========================================================= */
+/* 기본설정 + 변수 */
 *,
 *::before,
 *::after {
@@ -9,21 +7,21 @@
 }
 
 :root {
-  --ink: oklch(0.17 0.02 260); /* 먹색 */
-  --paper: oklch(0.97 0.01 230); /* 흰색 */
+  --black: oklch(0.17 0.02 260);
+  --white: oklch(0.97 0.01 230);
   --red: oklch(0.6 0.24 27);
   --sky: oklch(0.8 0.11 225);
-  --cloud: oklch(0.94 0.03 225);
-  --lemon: oklch(0.91 0.17 106);
+  --light-blue: oklch(0.94 0.03 225);
+  --yellow: oklch(0.91 0.17 106);
 
   --pixel: "Silkscreen", monospace;
 }
 
 body {
   word-break: keep-all;
-  background: var(--ink);
-  color: var(--paper);
-  font-family: "Pretendard", sans-serif;
+  background: var(--black);
+  color: var(--white);
+  font-family: "Noto Sans KR", sans-serif;
   font-size: 1rem;
 }
 
@@ -41,16 +39,11 @@ body {
   margin-block-end: 1em;
 }
 
-/* =========================================================
-   1. 포스터
-   - 화면 높이만큼 꽉 채움
-   - Pile: 안의 장면 4개와 격자선을 모두 같은 칸(1/1)에 겹침
-   - container: 포스터 크기를 기준으로 글자 크기(cqw, cqh)를 정함
-   ========================================================= */
+/* 포스터 */
 .poster {
-  height: 100vh;
-  border: 1rem solid var(--ink);
   display: grid;
+  height: 50rem;
+  border: 1rem solid var(--black);
   overflow: hidden;
   container-type: size;
   cursor: pointer;
@@ -60,11 +53,7 @@ body {
   }
 }
 
-/* =========================================================
-   2. 장면
-   - 평소: 위에서 100% 잘라서(clip-path) 안 보임
-   - .selected: 잘림이 0이 되면서 아래에서 위로 8단계로 나타남
-   ========================================================= */
+/* 인터랙션 */
 .scene {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
@@ -88,25 +77,20 @@ body {
   background: var(--sky);
 }
 .s2 {
-  background: var(--cloud);
+  background: var(--light-blue);
 }
 .s3 {
-  background: var(--lemon);
+  background: var(--yellow);
 }
 
-/* =========================================================
-   3. 큰 글자 (R, 1, 2, 3)
-   - 평소: 가운데에 작게
-   - 선택된 장면: 크게 + 장면마다 정해진 방향으로 이동
-   - 마우스를 올리면: 다시 가운데에 작게
-   ========================================================= */
+/* 큰 글자 부분 */
 .big {
   grid-area: 1 / 1 / -1 / -1; /* 장면 격자 전체를 차지 */
   place-self: center; /* 가운데 정렬 */
   font-family: var(--pixel);
   font-weight: 700;
   line-height: 0.75;
-  color: var(--ink);
+  color: var(--black);
   font-size: 70cqmin;
   transition:
     font-size 700ms steps(7) 500ms,
@@ -118,7 +102,7 @@ body {
   transition-delay: 0ms;
 }
 
-/* 커질 때 이동 방향: R 맨 왼쪽 → 1 살짝 왼쪽 → 2 살짝 오른쪽 → 3 맨 오른쪽 */
+/* 사이즈 조절 방향 */
 .s0.selected .big {
   transform: translateX(-30%);
 }
@@ -132,7 +116,6 @@ body {
   transform: translateX(30%);
 }
 
-/* 마우스가 있는 기기에서만: 올리면 다시 작아짐 */
 @media (hover: hover) {
   .poster:hover .selected .big {
     font-size: 70cqmin;
@@ -140,15 +123,13 @@ body {
   }
 }
 
-/* =========================================================
-   4. 정보 라벨 — 글자가 왼쪽이면 오른쪽에, 오른쪽이면 왼쪽에
-   ========================================================= */
+/* 정보라벨 */
 .label {
-  grid-row: 5 / span 2;
-  align-self: start;
   z-index: 1;
+  grid-row: 6 / span 2;
+  align-self: stretch;
   padding: 1rem 2rem;
-  color: var(--ink);
+  color: var(--black);
   font-size: 0.6875rem;
   font-weight: 700;
   line-height: 1.35;
@@ -182,12 +163,12 @@ body {
 .s1 .label {
   grid-column: 4 / span 3;
   justify-self: end;
-  background: var(--cloud);
+  background: var(--light-blue);
 }
 .s2 .label {
   grid-column: 1 / span 3;
   justify-self: start;
-  background: var(--lemon);
+  background: var(--yellow);
 }
 .s3 .label {
   grid-column: 1 / span 3;
@@ -195,7 +176,7 @@ body {
   background: var(--red);
 }
 .s3 .label .day {
-  color: var(--ink);
+  color: var(--black);
 }
 
 /* 장면 번호 — 라벨 반대편 아래 */
@@ -205,7 +186,7 @@ body {
   z-index: 1;
   font-family: var(--pixel);
   font-size: 0.875rem;
-  color: var(--ink);
+  color: var(--black);
 }
 
 .s0 .num,
@@ -218,9 +199,7 @@ body {
   justify-self: end;
 }
 
-/* =========================================================
-   5. 격자선 — 6 × 6 칸의 오른쪽·아래 테두리
-   ========================================================= */
+/* 격자선 */
 .lines {
   padding: 1.5rem;
   z-index: 2;
@@ -246,9 +225,7 @@ body {
   }
 }
 
-/* =========================================================
-   6. 컨테이너 쿼리 — 포스터가 가로로 길 때
-   ========================================================= */
+/* 컨테이너쿼리 */
 @container (orientation: landscape) {
   .selected .big {
     font-size: 220cqh; /* 높이 기준으로 크기를 정함 */
@@ -263,18 +240,16 @@ body {
   }
 }
 
-/* =========================================================
-   7. 사운드 버튼 — 화면 오른쪽 위에 고정
-   ========================================================= */
+/* 사운드버튼 고정 */
 .sound {
   position: fixed;
   top: 2rem;
   right: 2rem;
   z-index: 10;
   padding: 0.75rem 1rem;
-  border: 2px solid var(--ink);
-  background: var(--paper);
-  color: var(--ink);
+  border: 2px solid var(--white);
+  background: var(--black);
+  color: var(--white);
   font-family: var(--pixel);
   font-weight: 700;
   cursor: pointer;
@@ -283,15 +258,13 @@ body {
     color 300ms ease-out;
 
   &.selected {
-    background: var(--ink);
-    color: var(--paper);
-    border-color: var(--paper);
+    background: var(--black);
+    color: var(--white);
+    border-color: var(--white);
   }
 }
 
-/* =========================================================
-   8. 라인업
-   ========================================================= */
+/* 라인업 */
 .info {
   padding-block: 5rem;
 
@@ -307,7 +280,7 @@ body {
     font-family: var(--pixel);
     font-size: 1.5rem;
     letter-spacing: -0.2em;
-    color: var(--sky);
+    color: var(--light-blue);
     margin-block-end: 3rem;
     margin-inline-start: -0.1em;
   }
@@ -323,7 +296,7 @@ body {
     font-size: 1.25rem;
     color: var(--red);
     padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--paper);
+    border-bottom: 1px solid var(--white);
     margin-bottom: 0.75rem;
     letter-spacing: -0.08em;
   }
@@ -350,11 +323,11 @@ small {
   color: oklch(0.78 0.02 230);
 }
 
-/* AND MANY MORE — 두 문구를 겹쳐 두고, 올리거나 누르면 뒤 문구가 덮음 */
+/* AND MANY MORE */
 .more {
   display: grid;
   width: 100%;
-  border: 2px solid var(--sky);
+  border: 2px solid var(--light-blue);
   background: none;
   font-family: var(--pixel);
   font-size: 1.25rem;
@@ -366,12 +339,12 @@ small {
   }
 
   & .front {
-    color: var(--sky);
+    color: var(--light-blue);
   }
 
   & .back {
     background: var(--red);
-    color: var(--ink);
+    color: var(--black);
     clip-path: inset(100% 0 0 0);
     transition: clip-path 450ms steps(8);
   }
@@ -387,9 +360,7 @@ small {
   color: oklch(0.7 0.01 230);
 }
 
-/* =========================================================
-   9. 미디어 쿼리 — 좁은 화면
-   ========================================================= */
+/* 미디어쿼리 */
 @media (max-width: 1024px) {
   .days {
     grid-template-columns: 1fr; /* 라인업 3단 → 1단 */
@@ -407,6 +378,8 @@ small {
     padding-inline: 1.25rem;
   }
   .poster {
+    height: 100vh;
+    min-height: 30rem;
     border-width: 0.5rem;
   }
   .sound {
